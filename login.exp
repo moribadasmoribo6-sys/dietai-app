@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set timeout 30
+
+spawn eas login
+
+expect "Email or username:"
+send "moribadasmoribo0@gmail.com\r"
+
+expect "Password:"
+send "@Moribadas500\r"
+
+expect eof

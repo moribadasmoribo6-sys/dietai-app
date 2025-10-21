@@ -1,0 +1,29 @@
+#!/usr/bin/expect -f
+set timeout 120
+
+spawn eas init
+
+expect {
+    "What would you like your Expo project to be called?" {
+        send "dietai\r"
+        exp_continue
+    }
+    "What is your project slug?" {
+        send "dietai\r"
+        exp_continue
+    }
+    "Link to existing EAS project" {
+        send "n\r"
+        exp_continue
+    }
+    "Created @moribadas5000/dietai" {
+        puts "\n✅ Projeto criado com sucesso!"
+    }
+    timeout {
+        puts "\n⏱️ Aguardando..."
+        exp_continue
+    }
+    eof
+}
+
+wait

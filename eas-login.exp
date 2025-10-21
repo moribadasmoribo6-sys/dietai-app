@@ -1,0 +1,25 @@
+#!/usr/bin/expect -f
+set timeout 60
+
+spawn eas login
+
+expect {
+    "Email or username:" {
+        send "moribadasmoribo0@gmail.com\r"
+        exp_continue
+    }
+    "Password:" {
+        send "@Moribadas500\r"
+        exp_continue
+    }
+    "Logged in" {
+        puts "✅ Login successful!"
+    }
+    timeout {
+        puts "❌ Timeout waiting for login"
+        exit 1
+    }
+    eof
+}
+
+interact

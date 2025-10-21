@@ -1,0 +1,27 @@
+#!/usr/bin/expect -f
+set timeout 180
+
+# Login
+spawn eas login
+expect "Email or username:"
+send "moribadasmoribo0@gmail.com\r"
+expect "Password:"
+send "@Moribadas500\r"
+expect "Logged in"
+
+# Criar projeto
+spawn eas project:create
+expect {
+    "What would you like to name" {
+        send "dietai\r"
+        exp_continue
+    }
+    "Project created" {
+        puts "\n✅ Projeto criado!"
+    }
+    timeout {
+        puts "\n⏱️ Timeout"
+    }
+}
+
+wait
